@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاسبه‌گر فضایی</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Tahoma, sans-serif;
+  background: #080d20;
+  color: white;
+  text-align: center;
+}
+h1 { color: #70d6ff; }
+.box {
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 24px;
+  background: #17213d;
+  border-radius: 18px;
+}
+label { display: block; margin-top: 15px; }
+input, select, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  background: #3978ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#result {
+  color: #70ffcf;
+  font-size: 19px;
+  line-height: 2;
+  margin-top: 20px;
+}
+.info {
+  color: #b9c9e8;
+  font-size: 13px;
+  line-height: 2;
+}
+</style>
+</head>
+<body>
+
+<h1>🚀 محاسبه‌گر فضایی</h1>
+<p>وزن هر جسم در سیاره‌ها و ماه چقدر است؟</p>
+
+<div class="box">
+
+<label>جرم جسم (کیلوگرم):</label>
+<input id="mass" type="number" min="0.001"
+placeholder="مثلاً 5">
+
+<label>جرم آسمانی را انتخاب کن:</label>
+<select id="planet">
+  <option value="3.70">عطارد</option>
+  <option value="8.87">زهره</option>
+  <option value="9.81" selected>زمین 🌍</option>
+  <option value="1.62">ماه 🌙</option>
+  <option value="3.71">مریخ</option>
+  <option value="24.79">مشتری</option>
+  <option value="10.44">زحل</option>
+  <option value="8.69">اورانوس</option>
+  <option value="11.15">نپتون</option>
+</select>
+
+<button onclick="calculate()">محاسبه کن ✨</button>
+
+<div id="result"></div>
+
+<p class="info">
+فرمول فیزیک: وزن = جرم × شتاب گرانش<br>
+واحد وزن: نیوتن (N)<br>
+جرم با وزن تفاوت دارد؛ جرم با تغییر سیاره عوض نمی‌شود.
+</p>
+
+</div>
+
+<script>
+function calculate() {
+  const mass = Number(document.getElementById("mass").value);
+  const gravity = Number(document.getElementById("planet").value);
+  const planet = document.getElementById("planet");
+  const name = planet.options[planet.selectedIndex].text;
+  const result = document.getElementById("result");
+
+  if (!Number.isFinite(mass) || mass <= 0) {
+    result.innerText = "لطفاً جرم معتبر و بزرگ‌تر از صفر وارد کن.";
+    return;
+  }
+
+  const weight = mass * gravity;
+
+  result.innerHTML =
+    "جرم جسم: " + mass + " کیلوگرم<br>" +
+    "جرم آسمانی: " + name + "<br>" +
+    "شتاب گرانش: " + gravity + " m/s²<br>" +
+    "وزن جسم: " + weight.toFixed(2) + " نیوتن";
+}
+</script>
+
+</body>
+</html>
